@@ -1,0 +1,5 @@
+Include ProductVersion.rc into any, or all projects. Simply modify CustomProductVersionInfo.ver for ANY product
+version changes.
+
+Include ProductVersion.rc in the project file.
+DCW

@@ -1,0 +1,71 @@
+
+//This is the Product Version information for customized Products
+//Simply MODIFY THIS FILE ONLY and make sure you have the Version.RC in the same path
+//when including it in the project. DCW- 080802 8:37pm
+
+#define VP_COMPANYNAME		"Wintec"
+#define VP_PRODUCTNAME		"Power APC Interface"
+#define VP_MAJOR_BUILD		1
+#define VP_MAJOR_BUILDSTR      "1"
+
+#define VP_MINOR_BUILD          0
+#define VP_MINOR_BUILDSTR      "0"
+
+#define VP_PATCHRELEASE		0
+#define VP_PATCHRELEASESTR     "0"
+
+#define VP_RELEASE_BUILD	122
+#define VP_RELEASE_BUILDSTR    "122"
+
+#define VP_FILEVERSION          VP_MAJOR_BUILD, VP_MINOR_BUILD, VP_PATCHRELEASE, VP_RELEASE_BUILD
+#define VP_FILEVERSIONSTR       VP_MAJOR_BUILDSTR "." VP_MINOR_BUILDSTR "." VP_PATCHRELEASESTR "." VP_RELEASE_BUILDSTR
+
+//RELEASEBUILD CANNOT have a leading zero!!!
+
+//Fill this out for CodeName definition. Some products have Codenames
+//to recognize certain projects within versions
+#define VP_CODENAME		"powerProf"
+#define VP_PRODUCTVERSION	 VP_FILEVERSION
+
+#define VP_COMMENTS		"\0"
+#define VP_FILEDESCRIPTION	"Power APC Interface Module"
+
+//List the filename without extension here
+#define VP_OUTPUTFILENAME	"powerprof"
+#define VP_COPYRIGHTINFO	"Copyright 2025 DCW"
+
+#define VP_TRADEMARK		"wintec02"
+
+#define VP_SHOUTOUTS            "Randy Kelly\0"
+
+//Simply fill out the final output extenstion type of file.
+//Here is the list below:
+//VFT_UNKNOWN - unknown file type
+//VFT_APP - an executable
+//VFT_DLL - a DLL
+//VFT_DRV - a driver
+//FT_FONT - a font
+//VFT_VXD - Virtual Device Driver
+//VFT_STATIC_LIB = .lib file
+#define VP_FILEEXTENSION_TYPE	VFT_DLL
+
+//remove the '//' to unREMmark the definition if this is a PRIVATE BUILD
+//PRIVATE BUILDS are for special or beta releases not intended for public
+//#define V_PRIVATEBUILD
+
+//remove the '//' to unREMmark the definition if this is a SPECIAL BUILD
+//SPECIAL BUILDS are for special purposes or client patches
+//If you modified this application for clients special purposes, this should be
+//defined
+//#define V_SPECIALBUILD
+
+//remove the '//' to unREMmark the definition if this is a PRERELEASE BUILD
+//PRE-RELEASE BUILDS are for intended for public Beta releases and
+//Release Candidates.
+//#define V_PRERELEASE
+
+//remove the '//' to unREMmark the definition if this is a MAJOR PATCH
+//BUILD
+//PATCH BUILDS are for intended for Main distribution to the public - based on
+//major patch
+//#define V_PATCHED

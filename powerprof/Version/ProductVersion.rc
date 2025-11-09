@@ -1,0 +1,121 @@
+//This template should always be used for products. Simply include the
+//CustomProductVersionInfo.ver file along with it AFTER modifying it.
+//When version information has been applied to project, the output file
+//(when right clicked) will contain version information.
+////////////////////////////////////////////////////////////////////////
+// NO NEED TO MODIFY THIS FILE. ONLY THE CustomProductVersionInfo.ver
+// SHOULD BE MODIFIED!
+////////////////////////////////////////////////////////////////////////
+//Get the custom version informational file
+#include "CustomProductVersionInfo.ver"
+#include <winver.h>
+
+#define XSTR(x) #x
+#define STR(x) XSTR(x)
+
+//Self Entity information
+#define V_PRODUCTNAME           VP_PRODUCTNAME
+#define V_PRODUCTVERSION        VP_PRODUCTVERSION
+
+
+#ifndef VP_FILEVERSION
+        #define V_FILEVERSION   1,0,0,0
+#endif
+
+#define V_CODENAME              VP_CODENAME
+#define V_COMPANYNAME           VP_COMPANYNAME
+#define V_COMMENTS              VP_COMMENTS
+#define V_FILEDESCRIPTION       VP_FILEDESCRIPTION
+#define V_INTERNALNAME          VP_OUTPUTFILENAME
+#define V_COPYRIGHT             VP_COPYRIGHTINFO
+#define V_LEGALTRADEMARKS       VP_TRADEMARK
+//#define V_ORIGINALFILENAME      VP_INTERNALFILENAME
+#define V_ORIGINALFILENAME      VP_OUTPUTFILENAME
+#define V_FILETYPE              VP_FILEEXTENSION_TYPE
+#define V_SHOUTOUTS             VP_SHOUTOUTS
+
+// File Type information
+#ifndef V_ORIGINALFILENAME
+        #if V_FILETYPE == VFILETYPE_APP
+         #define V_ORIGINALFILENAME		V_INTERNALNAME ".exe"
+        #elif V_FILETYPE == VFILETYPE_DLL
+         #define V_ORIGINALFILENAME		V_INTERNALNAME ".dll"
+        #else
+         #error V_ORIGINALFILENAME must have filetype defined
+        #endif
+#endif
+
+
+//Stringise build number
+//#define VP_FILEVERSIONSTRING STR(VP_FILEVERSIONSTR)
+#define VP_FILEVERSIONSTRING VP_FILEVERSIONSTR
+
+//Full Version information structure
+//Modify accordingly - DCW 080802 11:32pm!
+//Welcome Pygmy
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION VP_FILEVERSION
+ PRODUCTVERSION V_PRODUCTVERSION
+ FILETYPE V_FILETYPE
+ FILESUBTYPE 0x0L
+ FILEFLAGSMASK 0x3fL
+ FILEOS 0x40004L
+
+ #ifdef _DEBUG
+  FILEFLAGS VS_FF_DEBUG
+ #else
+  FILEFLAGS 0x0L
+ #endif
+
+ #ifdef V_PRERELEASE
+  FILEFLAGS VS_FF_PRERELEASE
+ #else
+  FILEFLAGS 0x0L
+ #endif
+
+ #ifdef V_PATCH
+  FILEFLAGS VS_FF_PATCHED
+ #else
+  FILEFLAGS 0x0L
+ #endif
+
+ BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904E4"
+        BEGIN
+            VALUE "CompanyName",	V_COMPANYNAME		"\0"
+            VALUE "FileDescription",	V_FILEDESCRIPTION	"\0"
+            VALUE "FileVersion",        VP_FILEVERSIONSTRING    "\0"
+            VALUE "InternalName",	V_INTERNALNAME		"\0"
+            VALUE "LegalCopyright",	V_COPYRIGHT		"\0"
+            VALUE "ProductName",	V_PRODUCTNAME           "\0"
+            VALUE "Comments",		V_COMMENTS		"\0"
+            VALUE "LegalTrademarks",	V_LEGALTRADEMARKS      	"\0"
+            VALUE "OriginalFilename",	V_ORIGINALFILENAME      "\0"
+            VALUE "CodeName",		V_CODENAME              "\0"
+            VALUE "ShoutOuts",		V_SHOUTOUTS             "\0"
+
+	    //If this is a PRIVATE build, then include vesion info for it
+	    //PRIVATE BUILDS are for special or beta releases not intended for public
+//	    VALUE "PrivateBuild",	"BETA Non Public release 1\0"
+
+	    //If this is a SPECIAL build, then include vesion info for it
+	    //SPECIAL BUILDS are for special purposes or client patches
+//            VALUE "SpecialBuild",	"Special Build 1\0"
+
+	    //If this is a SPECIAL build, then include vesion info for it
+	    //SPECIAL BUILDS are for special purposes or client patches
+//            VALUE "PreRelease",	"Pre-Release Build\0"
+
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END
+
+//To get this to work, simply include this file (if .txt extension, rename to .rc) and then
+//include in project - DCW 080802 8:30pm
